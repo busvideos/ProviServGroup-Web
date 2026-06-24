@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ProviServGroup</title>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#0f1a30;
+      --card2:#0c162b;
+      --text:#e8eefc;
+      --muted:#b9c3da;
+      --brand:#3b82f6;
+      --brand2:#22c55e;
+      --stroke:rgba(255,255,255,.08);
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius:22px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial; background: radial-gradient(1200px 700px at 20% 0%, rgba(59,130,246,.25), transparent 55%),
+                                                   radial-gradient(1000px 700px at 90% 10%, rgba(34,197,94,.20), transparent 55%),
+                                                   var(--bg);
+            color:var(--text);}
+
+    a{color:inherit}
+    .container{max-width:var(--max); margin:0 auto; padding:0 18px;}
+    .pill{display:inline-flex; gap:8px; align-items:center; padding:8px 12px; border:1px solid var(--stroke); border-radius:999px; color:var(--muted); background:rgba(255,255,255,.03)}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:14px; border:1px solid var(--stroke); text-decoration:none; font-weight:700}
+    .btn.primary{background:linear-gradient(135deg, rgba(59,130,246,.95), rgba(37,99,235,.95)); border-color:rgba(59,130,246,.35)}
+    .btn.green{background:linear-gradient(135deg, rgba(34,197,94,.95), rgba(16,185,129,.95)); border-color:rgba(34,197,94,.35)}
+    .btn.ghost{background:rgba(255,255,255,.04)}
+    .btn:hover{transform: translateY(-1px); transition:.15s ease}
+    .grid{display:grid; gap:18px}
+
+    /* HEADER */
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.55);
+      border-bottom:1px solid var(--stroke);
+    }
+    .topbar{display:flex; align-items:center; justify-content:space-between; padding:12px 0; gap:14px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand img{height:42px; width:auto; border-radius:10px}
+    nav{display:flex; gap:14px; flex-wrap:wrap; justify-content:center}
+    nav a{color:var(--muted); text-decoration:none; font-weight:650; padding:8px 10px; border-radius:10px}
+    nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .cta{display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+
+    /* HERO */
+    .hero{
+      position:relative;
+      padding:44px 0 26px;
+      overflow:hidden;
+    }
+    .hero-card{
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)),
+        url("assets/hero.jpg") center/cover no-repeat;
+      box-shadow: var(--shadow);
+      padding:34px 20px;
+      min-height: 360px;
+    }
+    .hero-overlay{
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(11,18,32,.90), rgba(11,18,32,.65));
+      padding:26px;
+      max-width: 760px;
+    }
+    .hero h1{font-size:44px; line-height:1.05; margin:10px 0 10px}
+    .hero p{color:var(--muted); font-size:16px; line-height:1.55; margin:0 0 18px}
+    .hero-actions{display:flex; gap:12px; flex-wrap:wrap}
+    .hero-mini{margin-top:14px; display:flex; gap:10px; flex-wrap:wrap}
+
+    /* SECTIONS */
+    section{padding:42px 0}
+    .section-title{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:18px}
+    .section-title h2{margin:0; font-size:26px}
+    .section-title p{margin:0; color:var(--muted)}
+    .panel{
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      padding:20px;
+    }
+
+    /* About */
+    .about{grid-template-columns: 1.2fr .8fr}
+    .about .kpis{display:grid; gap:12px}
+    .kpi{
+      border:1px solid var(--stroke);
+      border-radius:18px;
+      background: rgba(255,255,255,.03);
+      padding:14px;
+    }
+    .kpi strong{display:block; font-size:14px}
+    .kpi span{color:var(--muted); font-size:13px}
+
+    /* Services 3 big cards with images */
+    .services{grid-template-columns:repeat(3,1fr)}
+    .service-card{
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      overflow:hidden;
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 12px 35px rgba(0,0,0,.25);
+      display:flex; flex-direction:column;
+      min-height: 420px;
+    }
+    .service-img{
+      height:160px;
+      background:#0b1220 center/cover no-repeat;
+      filter: saturate(1.1) contrast(1.05);
+    }
+    .service-body{padding:16px 16px 18px; display:flex; flex-direction:column; gap:10px}
+    .service-body h3{margin:0; font-size:18px}
+    .service-body ul{margin:0; padding-left:18px; color:var(--muted); line-height:1.55}
+    .tagrow{display:flex; gap:8px; flex-wrap:wrap}
+    .tag{font-size:12px; padding:6px 10px; border-radius:999px; border:1px solid var(--stroke); background:rgba(255,255,255,.03); color:var(--muted)}
+
+    /* Ecosystem apps */
+    .apps{grid-template-columns:repeat(3,1fr)}
+    .app{
+  border:1px solid var(--stroke);
+  border-radius:22px;
+  background: rgba(255,255,255,.03);
+  padding:18px;
+  display:flex;
+  gap:16px;
+  align-items:center;
+  text-decoration:none;
+  color:inherit;
+  min-height:120px;
+}
+
+.app img{
+  width:90px;
+  height:90px;
+  border-radius:18px;
+  object-fit:cover;
+  border:1px solid var(--stroke);
+  flex-shrink:0;
+}
+.app-destacada{
+  grid-column:1 / -1;
+}
+
+.servizona-doble{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  margin-bottom:18px;
+}
+
+.app-servizona{
+  border:1px solid var(--stroke);
+  border-radius:22px;
+  background:rgba(255,255,255,.03);
+  padding:22px;
+  text-decoration:none;
+  color:inherit;
+}
+
+.app-servizona:hover{
+  transform:translateY(-2px);
+  transition:.2s;
+}
+
+@media (max-width:980px){
+
+  .servizona-doble{
+    grid-template-columns:1fr;
+  }
+
+}
+
+
+    .app h4{margin:0; font-size:15px}
+    .app p{margin:4px 0 0; color:var(--muted); font-size:13px; line-height:1.45}
+
+    /* Contact */
+    .contact{grid-template-columns: 1fr 1fr}
+    .contact .item{display:flex; gap:12px; align-items:flex-start}
+    .icon{
+      width:42px; height:42px; border-radius:14px;
+      display:grid; place-items:center;
+      background: rgba(255,255,255,.05);
+      border:1px solid var(--stroke);
+      flex:0 0 auto;
+    }
+    .contact a{color:var(--text); text-decoration:none}
+    .contact small{color:var(--muted)}
+    .contact-actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:10px}
+
+    iframe{width:100%; border:0; border-radius: var(--radius); min-height:340px; background:rgba(255,255,255,.03); border:1px solid var(--stroke)}
+
+    footer{padding:26px 0 40px; color:var(--muted); border-top:1px solid var(--stroke); background:rgba(0,0,0,.15)}
+    footer .foot{display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; align-items:center}
+    
+    /* Responsive */
+    @media (max-width: 980px){
+      .services{grid-template-columns:1fr}
+      .apps{grid-template-columns:1fr}
+      .about{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+      .hero h1{font-size:36px}
+      nav{display:none} /* menú simple en móvil (luego lo hacemos desplegable si quieres) */
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container topbar">
+    <div class="brand">
+      <img src="assets/logo-proviservgroup.png" alt="ProviServGroup Logo">
+      <div>
+        <div style="font-weight:900; letter-spacing:.2px;">ProviServGroup</div>
+        <div style="color:var(--muted); font-size:12.5px;">Servicios Tecnológicos, Empresariales y Turísticos</div>
+      </div>
+    </div>
+
+    <nav aria-label="Menu principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#quienes">Quiénes somos</a>
+      <a href="#ecosistema">Ecosistema</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <div class="cta">
+      <a class="btn ghost" href="#contacto">Contacto</a>
+      <a class="btn green" href="https://wa.me/593958857191" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio" class="hero">
+  <div class="container">
+    <div class="hero-card">
+      <div class="hero-overlay">
+        <span class="pill">🇪🇨 Ambato • Ecuador</span>
+
+        <h1>ProviServGroup</h1>
+
+        <p>
+          <strong>Innovación tecnológica y soluciones empresariales</strong> para transformar el transporte,
+          los servicios y el comercio en Latinoamérica.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn primary" href="#servicios">Conocer nuestros servicios</a>
+          <a class="btn green" href="https://wa.me/593958857191" target="_blank" rel="noopener">Contactar</a>
+        </div>
+
+        <div class="hero-mini">
+          <span class="pill">ServiZona</span>
+          <span class="pill">BusVideos</span>
+          <span class="pill">UbicaMiBus</span>
+          <span class="pill">AuxilioCar</span>
+          <span class="pill">MiAuxilio</span>
+          <span class="pill">YoSeguro</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section id="quienes">
+  <div class="container">
+    <div class="section-title">
+      <div>
+        <h2>Quiénes somos</h2>
+        <p>Una empresa ecuatoriana con visión regional</p>
+      </div>
+    </div>
+
+    <div class="grid about">
+      <div class="panel">
+        <p style="margin-top:0; color:var(--muted); line-height:1.65;">
+          <strong style="color:var(--text);">ProviServGroup</strong> es una empresa ecuatoriana dedicada a desarrollar
+          soluciones tecnológicas innovadoras para el sector transporte, comercio y servicios, impulsando la modernización
+          y conectividad en Latinoamérica, junto con una amplia oferta de servicios empresariales y turísticos.
+        </p>
+
+        <div class="panel" style="background:rgba(255,255,255,.03); border-radius:18px; border:1px solid var(--stroke);">
+          <strong style="display:block; margin-bottom:6px;">Enfoque</strong>
+          <ul style="margin:0; padding-left:18px; color:var(--muted); line-height:1.65;">
+            <li><b>Soluciones tecnológicas</b> para transporte, conectividad y plataformas digitales.</li>
+            <li><b>Servicios empresariales</b> en asesoría, proyectos, gestión administrativa y seguros.</li>
+            <li><b>Servicios turísticos</b> con paquetes nacionales/internacionales y transporte VIP.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <strong>Objetivo</strong>
+          <span>Modernizar servicios mediante plataformas, alianzas y soluciones aplicables al mercado real.</span>
+        </div>
+        <div class="kpi">
+          <strong>Áreas</strong>
+          <span>Tecnología • Empresarial • Turismo</span>
+        </div>
+        <div class="kpi">
+          <strong>Contacto rápido</strong>
+          <span>Teléfono / WhatsApp: 0958857191 • 0999959832</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ecosistema">
+  <div class="container">
+    <div class="section-title">
+      <div>
+        <h2>Ecosistema ProviServGroup</h2>
+        <p>Plataformas tecnológicas</p>
+      </div>
+      <a class="btn ghost" href="#contacto">Solicitar demostración</a>
+    </div>
+
+    <div class="servizona-doble">
+
+  <!-- TARJETA NEGOCIOS -->
+
+<a class="app-servizona"
+  href="https://script.google.com/macros/s/AKfycbx7GJoUTxr3xWQKLKh5zyMw3q2yHDsrSnouOOrG4oDMno0KH8sOxmgUBqBNxSWU0i9g/exec?pantalla=panel_cliente"
+  target="_blank">
+
+<div style="display:flex;gap:20px;align-items:flex-start;">
+
+  <img src="assets/app-servizona.png"
+       alt="ServiZona"
+       style="width:120px;height:120px;border-radius:20px;">
+
+  <div>
+
+    <h3 style="margin-top:0;">🏪 ServiZona Negocios</h3>
+
+    <p>
+      Crea tu presencia digital y haz crecer tu negocio.
+    </p>
+
+    <p>
+      Obtén tu propia página web profesional con subdominio personalizado,
+      sin contratar hosting, servidores ni conocimientos técnicos.
+    </p>
+
+    <p>
+      Administra directamente fotografías, horarios, promociones,
+      ubicación, redes sociales y datos de contacto.
+    </p>
+
+    <p>
+      Sin pagos adicionales ni contratos con programadores.
+      Tú tienes el control total de tu página.
+    </p>
+
+    <p>
+      Publica productos, servicios y promociones flash
+      para atraer nuevos clientes y aumentar tus ventas.
+    </p>
+
+    <h3 style="color:#ffd54f;">
+      👉 Inscribe tu negocio en ServiZona 📲
+    </h3>
+
+  </div>
+
+</div>
+
+
+  </a>
+
+  <!-- TARJETA USUARIOS -->
+
+<a class="app-servizona"
+  href="https://script.google.com/macros/s/AKfycbx7GJoUTxr3xWQKLKh5zyMw3q2yHDsrSnouOOrG4oDMno0KH8sOxmgUBqBNxSWU0i9g/exec?pantalla=home"
+  target="_blank">
+
+<div style="display:flex;gap:20px;align-items:flex-start;">
+
+  <img src="assets/app-servizona.png"
+       alt="ServiZona"
+       style="width:120px;height:120px;border-radius:20px;">
+
+  <div>
+
+    <h3 style="margin-top:0;">🔎 ServiZona Usuarios</h3>
+
+    <p>
+      Encuentra servicios, negocios, ofertas en todo el Ecuador.
+    </p>
+
+    <p>
+      Disfruta de sitios turisticos por provincia y cantones.
+    </p>
+
+    <p>
+      Descubre y visualiza fotografías reales de hoteles, restaurantes,
+      negocios, productos, instalaciones, promociones y publicidad.
+    </p>
+
+    <p>
+      Recibe ofertas flash filtradas según tu ubicación,
+      intereses y necesidades en tiempo real.
+    </p>
+
+    <p>
+      Disponible para Android mediante la App ServiZona
+      y para iPhone, iPad, Windows y Mac mediante acceso web.
+    </p>
+
+    <p>
+      🌐 Acceso Web: servizona.proviservgroup.lat
+    </p>
+
+    <h3 style="color:#22c55e;">
+      🔎 Buscar servicios y promociones
+    </h3>
+
+  </div>
+
+</div>
+
+
+  </a>
+
+</div>
+
+
+    <div class="grid apps">
+      <div class="app">
+        <img src="assets/app-busvideos.png" alt="BusVideos">
+        <div>
+          <h4>BusVideos</h4>
+          <p>Sistema de entretenimiento para buses interprovinciales.</p>
+        </div>
+      </div>
+
+      <div class="app">
+        <img src="assets/app-ubicamibus.png" alt="UbicaMiBus">
+        <div>
+          <h4>UbicaMiBus</h4>
+          <p>Plataforma para ubicar buses urbanos en tiempo real.</p>
+        </div>
+      </div>
+
+      <div class="app">
+        <img src="assets/app-auxiliocar.png" alt="AuxilioCar">
+        <div>
+          <h4>AuxilioCar</h4>
+          <p>Asistencia para taxis y transporte VIP.</p>
+        </div>
+      </div>
+              
+       
+      <div class="app">
+        <img src="assets/app-miauxilio.png" alt="MiAuxilio">
+        <div>
+          <h4>MiAuxilio</h4>
+          <p>Sistema de alerta y asistencia para usuarios y pasajeros.</p>
+        </div>
+      </div>
+
+      <div class="app">
+        <img src="assets/app-yoseguro.png" alt="YoSeguro">
+        <div>
+          <h4>YoSeguro</h4>
+          <p>Seguridad personal adaptable a cooperativas, empresas y ciudades.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px; color:var(--muted); font-size:13px;">
+      
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="container">
+    <div class="section-title">
+      <div>
+        <h2>Servicios</h2>
+        <p>3 áreas integradas para soluciones completas</p>
+      </div>
+    </div>
+
+    <div class="grid services">
+      <!-- Tecnología -->
+      <article class="service-card">
+        <div class="service-img" style="background-image:url('assets/servicios-tecnologicos.jpg');"></div>
+        <div class="service-body">
+          <div class="tagrow">
+            <span class="tag">Conectividad</span><span class="tag">Instalación</span><span class="tag">Seguridad</span>
+          </div>
+          <h3>Servicios Tecnológicos</h3>
+          <ul>
+            <li>Venta de <b>Internet móvil</b>.</li>
+            <li>Instalación y reparación de <b>conectores USB</b> para buses.</li>
+            <li>Instalación y programación de <b>cámaras IP</b> de seguridad para buses y camiones.</li>
+            <li>Instalación de cámaras IP para <b>domicilios, edificios, empresas y negocios</b>.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Empresarial -->
+      <article class="service-card">
+        <div class="service-img" style="background-image:url('assets/servicios-empresariales.jpg');"></div>
+        <div class="service-body">
+          <div class="tagrow">
+            <span class="tag">Asesoría</span><span class="tag">Proyectos</span><span class="tag">Seguros</span>
+          </div>
+          <h3>Servicios Empresariales</h3>
+          <ul>
+            <li>Asesoría <b>contable</b>.</li>
+            <li>Asesoría <b>tributaria</b>.</li>
+            <li>Asesoría <b>administrativa</b>.</li>
+            <li>Elaboración de <b>todo tipo de proyectos</b>.</li>
+            <li>Oferta de <b>seguros</b> para todo requerimiento.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Turismo -->
+      <article class="service-card">
+        <div class="service-img" style="background-image:url('assets/servicios-turisticos.jpg');"></div>
+        <div class="service-body">
+          <div class="tagrow">
+            <span class="tag">Paquetes</span><span class="tag">Ecuador</span><span class="tag">Internacional</span><span class="tag">VIP</span>
+          </div>
+          <h3>Servicios Turísticos</h3>
+          <ul>
+            <li>Paquetes vacacionales <b>dentro del país</b>.</li>
+            <li>Paquetes vacacionales <b>internacionales</b>.</li>
+            <li><b>Transporte VIP</b> para turismo.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="contacto">
+  <div class="container">
+    <div class="section-title">
+      <div>
+        <h2>Contacto</h2>
+        <p>Estamos listos para atenderte</p>
+      </div>
+    </div>
+
+    <div class="grid contact">
+      <div class="panel">
+        <div class="item">
+          <div class="icon">📍</div>
+          <div>
+            <div style="font-weight:800;">Oficina</div>
+            <small>
+              Av. Los Guaytambos y Albaricoques #18-209<br/>
+              Segundo piso, frente al restaurante El Lince<br/>
+              Ambato – Ecuador
+            </small>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="item">
+          <div class="icon">📞</div>
+          <div>
+            <div style="font-weight:800;">Teléfonos de contacto</div>
+            <small>
+              <a href="tel:+593958857191">0958857191</a> •
+              <a href="tel:+593999959832">0999959832</a>
+            </small>
+
+            <div class="contact-actions">
+              <a class="btn green" href="https://wa.me/593958857191" target="_blank" rel="noopener">WhatsApp 0958857191</a>
+              <a class="btn green" href="https://wa.me/593999959832" target="_blank" rel="noopener">WhatsApp 0999959832</a>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:14px"></div>
+
+        <div class="item">
+          <div class="icon">✉️</div>
+          <div>
+            <div style="font-weight:800;">Correo</div>
+            <small><a href="mailto:info@proviservgroup.lat">info@proviservgroup.lat</a></small>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div style="font-weight:900; margin-bottom:10px;">Ubicación en Google Maps</div>
+
+        <!-- Mapa sin API (por dirección). Si luego quieres, lo cambiamos a un pin exacto. -->
+        <iframe
+		loading="lazy"
+		referrerpolicy="no-referrer-when-downgrade"
+		src="https://maps.google.com/maps?q=-1.248275,-78.642063&z=17		&output=embed">
+	</iframe>
+
+        <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary" target="_blank" rel="noopener"
+             href="https://www.google.com/maps?q=Av%20los%20Guaytambos%20y%20Albaricoques%2018-209%20Ambato%20Ecuador">
+            Abrir en Google Maps
+          </a>
+          <a class="btn ghost" href="#inicio">Volver arriba</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container foot">
+    <div>© <b>ProviServGroup</b> — Ecuador</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <span class="pill">info@proviservgroup.lat</span>
+      <span class="pill">Ambato</span>
+      <span class="pill">Latinoamérica</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
